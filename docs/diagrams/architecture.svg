@@ -1,0 +1,187 @@
+<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #f4f6f8; }
+      .lane { fill: #ffffff; stroke: #d0d7de; stroke-width: 1; }
+      .lane-label { fill: #57606a; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+      .box { fill: #ffffff; stroke: #156166; stroke-width: 1.5; rx: 6; }
+      .box-accent { fill: #156166; stroke: #156166; }
+      .box-secondary { fill: #ffffff; stroke: #4a9499; stroke-width: 1; }
+      .box-soft { fill: #e8ecef; stroke: #c0c9d1; stroke-width: 1; }
+      .box-text { fill: #0f1419; font-size: 13px; font-weight: 500; }
+      .box-text-light { fill: #ffffff; font-size: 13px; font-weight: 500; }
+      .box-sub { fill: #57606a; font-size: 10px; font-family: 'JetBrains Mono', 'Menlo', monospace; }
+      .box-sub-light { fill: #d0d7de; font-size: 10px; font-family: 'JetBrains Mono', 'Menlo', monospace; }
+      .title { fill: #0f1419; font-size: 18px; font-weight: 600; }
+      .subtitle { fill: #57606a; font-size: 12px; }
+      .arrow { stroke: #156166; stroke-width: 1.5; fill: none; }
+      .arrow-dashed { stroke: #8a96a3; stroke-width: 1.2; fill: none; stroke-dasharray: 4,3; }
+      .arrow-text { fill: #57606a; font-size: 10px; font-family: 'JetBrains Mono', monospace; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#156166" />
+    </marker>
+    <marker id="arrowhead-dashed" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#8a96a3" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" class="bg" />
+
+  <!-- Title -->
+  <text x="40" y="40" class="title">Agentic AI Workflow System — Architecture</text>
+  <text x="40" y="60" class="subtitle">FastAPI · Async SQLAlchemy · LLM Orchestration · Prompt Chaining · Retry &amp; Audit</text>
+
+  <!-- Lane: API Layer -->
+  <rect x="40" y="90" width="1120" height="120" class="lane" />
+  <text x="55" y="110" class="lane-label">01 · API Layer</text>
+
+  <rect x="80" y="125" width="180" height="65" class="box" />
+  <text x="170" y="150" text-anchor="middle" class="box-text">Client</text>
+  <text x="170" y="170" text-anchor="middle" class="box-sub">POST /v1/workflows</text>
+
+  <rect x="320" y="125" width="220" height="65" class="box" />
+  <text x="430" y="150" text-anchor="middle" class="box-text">FastAPI Routes</text>
+  <text x="430" y="170" text-anchor="middle" class="box-sub">v1/workflows.py</text>
+
+  <rect x="600" y="125" width="200" height="65" class="box" />
+  <text x="700" y="150" text-anchor="middle" class="box-text">WorkflowService</text>
+  <text x="700" y="170" text-anchor="middle" class="box-sub">services/workflow_service</text>
+
+  <rect x="860" y="125" width="240" height="65" class="box-soft" />
+  <text x="980" y="148" text-anchor="middle" class="box-text">BackgroundTasks</text>
+  <text x="980" y="170" text-anchor="middle" class="box-sub">async, non-blocking</text>
+
+  <!-- Arrows in API lane -->
+  <line x1="260" y1="157" x2="320" y2="157" class="arrow" marker-end="url(#arrowhead)" />
+  <line x1="540" y1="157" x2="600" y2="157" class="arrow" marker-end="url(#arrowhead)" />
+  <line x1="800" y1="157" x2="860" y2="157" class="arrow" marker-end="url(#arrowhead)" />
+
+  <!-- Lane: Workflow Engine -->
+  <rect x="40" y="225" width="1120" height="200" class="lane" />
+  <text x="55" y="245" class="lane-label">02 · Workflow Engine</text>
+
+  <rect x="80" y="270" width="200" height="120" class="box" />
+  <text x="180" y="295" text-anchor="middle" class="box-text">WorkflowEngine</text>
+  <text x="180" y="315" text-anchor="middle" class="box-sub">workflows/engine.py</text>
+  <line x1="100" y1="328" x2="260" y2="328" stroke="#d0d7de" stroke-width="0.5" />
+  <text x="180" y="346" text-anchor="middle" class="box-sub">· orchestrates steps</text>
+  <text x="180" y="362" text-anchor="middle" class="box-sub">· retries w/ backoff</text>
+  <text x="180" y="378" text-anchor="middle" class="box-sub">· persists state</text>
+
+  <!-- Steps as prompt chain -->
+  <rect x="340" y="280" width="130" height="100" class="box-accent" />
+  <text x="405" y="305" text-anchor="middle" class="box-text-light">extract</text>
+  <text x="405" y="324" text-anchor="middle" class="box-sub-light">PromptStep</text>
+  <text x="405" y="345" text-anchor="middle" class="box-sub-light">→ entities</text>
+  <text x="405" y="365" text-anchor="middle" class="box-sub-light">retries: 3</text>
+
+  <rect x="500" y="280" width="130" height="100" class="box-accent" />
+  <text x="565" y="305" text-anchor="middle" class="box-text-light">transform</text>
+  <text x="565" y="324" text-anchor="middle" class="box-sub-light">PromptStep</text>
+  <text x="565" y="345" text-anchor="middle" class="box-sub-light">→ normalized</text>
+  <text x="565" y="365" text-anchor="middle" class="box-sub-light">retries: 2</text>
+
+  <rect x="660" y="280" width="130" height="100" class="box-accent" />
+  <text x="725" y="305" text-anchor="middle" class="box-text-light">classify</text>
+  <text x="725" y="324" text-anchor="middle" class="box-sub-light">PromptStep</text>
+  <text x="725" y="345" text-anchor="middle" class="box-sub-light">→ category</text>
+  <text x="725" y="365" text-anchor="middle" class="box-sub-light">retries: 3</text>
+
+  <rect x="850" y="270" width="260" height="120" class="box-secondary" />
+  <text x="980" y="295" text-anchor="middle" class="box-text">Pydantic Validation</text>
+  <text x="980" y="315" text-anchor="middle" class="box-sub">app/workflows/prompt_step.py</text>
+  <line x1="870" y1="328" x2="1090" y2="328" stroke="#d0d7de" stroke-width="0.5" />
+  <text x="980" y="346" text-anchor="middle" class="box-sub">✓ JSON parse</text>
+  <text x="980" y="362" text-anchor="middle" class="box-sub">✓ Schema validate</text>
+  <text x="980" y="378" text-anchor="middle" class="box-sub">✗ raise LLMValidationError</text>
+
+  <!-- Engine → chain arrows -->
+  <line x1="280" y1="330" x2="340" y2="330" class="arrow" marker-end="url(#arrowhead)" />
+  <line x1="470" y1="330" x2="500" y2="330" class="arrow" marker-end="url(#arrowhead)" />
+  <line x1="630" y1="330" x2="660" y2="330" class="arrow" marker-end="url(#arrowhead)" />
+  <line x1="790" y1="330" x2="850" y2="330" class="arrow-dashed" marker-end="url(#arrowhead-dashed)" />
+  <text x="820" y="320" class="arrow-text">validate</text>
+
+  <!-- API → Engine arrow -->
+  <line x1="980" y1="190" x2="980" y2="225" class="arrow-dashed" marker-end="url(#arrowhead-dashed)" />
+  <text x="990" y="210" class="arrow-text">schedule</text>
+  <path d="M 980 230 Q 980 245 700 245 Q 180 245 180 270" class="arrow" marker-end="url(#arrowhead)" />
+
+  <!-- Lane: LLM Abstraction -->
+  <rect x="40" y="440" width="540" height="120" class="lane" />
+  <text x="55" y="460" class="lane-label">03 · LLM Abstraction</text>
+
+  <rect x="80" y="475" width="180" height="65" class="box" />
+  <text x="170" y="500" text-anchor="middle" class="box-text">LLMClient</text>
+  <text x="170" y="520" text-anchor="middle" class="box-sub">interface · llm/base.py</text>
+
+  <rect x="290" y="475" width="120" height="65" class="box-secondary" />
+  <text x="350" y="500" text-anchor="middle" class="box-text">MockLLM</text>
+  <text x="350" y="520" text-anchor="middle" class="box-sub">deterministic</text>
+
+  <rect x="430" y="475" width="120" height="65" class="box-soft" />
+  <text x="490" y="500" text-anchor="middle" class="box-text">OpenAI</text>
+  <text x="490" y="520" text-anchor="middle" class="box-sub">future</text>
+
+  <line x1="260" y1="507" x2="290" y2="507" class="arrow-dashed" marker-end="url(#arrowhead-dashed)" />
+  <line x1="410" y1="507" x2="430" y2="507" class="arrow-dashed" marker-end="url(#arrowhead-dashed)" />
+
+  <!-- Lane: Persistence -->
+  <rect x="600" y="440" width="560" height="120" class="lane" />
+  <text x="615" y="460" class="lane-label">04 · Persistence</text>
+
+  <rect x="640" y="475" width="220" height="65" class="box" />
+  <text x="750" y="500" text-anchor="middle" class="box-text">PostgreSQL</text>
+  <text x="750" y="520" text-anchor="middle" class="box-sub">async / SQLAlchemy 2.0</text>
+
+  <rect x="890" y="475" width="120" height="30" class="box-soft" />
+  <text x="950" y="495" text-anchor="middle" class="box-sub">workflow_runs</text>
+
+  <rect x="890" y="510" width="120" height="30" class="box-soft" />
+  <text x="950" y="530" text-anchor="middle" class="box-sub">step_executions</text>
+
+  <rect x="1030" y="475" width="100" height="65" class="box-secondary" />
+  <text x="1080" y="500" text-anchor="middle" class="box-text">Alembic</text>
+  <text x="1080" y="520" text-anchor="middle" class="box-sub">migrations</text>
+
+  <line x1="860" y1="495" x2="890" y2="490" class="arrow" marker-end="url(#arrowhead)" />
+  <line x1="860" y1="520" x2="890" y2="525" class="arrow" marker-end="url(#arrowhead)" />
+
+  <!-- Engine → DB -->
+  <line x1="180" y1="390" x2="180" y2="420" class="arrow" marker-end="url(#arrowhead)" />
+  <path d="M 180 425 Q 180 445 380 445 Q 750 445 750 475" class="arrow" marker-end="url(#arrowhead)" />
+  <text x="380" y="440" class="arrow-text">persist run + step state</text>
+
+  <!-- Engine → LLM -->
+  <line x1="405" y1="380" x2="405" y2="420" class="arrow-dashed" marker-end="url(#arrowhead-dashed)" />
+  <path d="M 405 425 Q 405 445 280 445 Q 170 445 170 475" class="arrow-dashed" marker-end="url(#arrowhead-dashed)" />
+  <text x="270" y="440" class="arrow-text">llm.complete()</text>
+
+  <!-- Bottom band: features -->
+  <rect x="40" y="585" width="1120" height="100" class="lane" />
+  <text x="55" y="605" class="lane-label">Cross-Cutting Concerns</text>
+
+  <rect x="60" y="620" width="200" height="50" class="box-soft" />
+  <text x="160" y="640" text-anchor="middle" class="box-text">Retry · Tenacity</text>
+  <text x="160" y="658" text-anchor="middle" class="box-sub">exponential backoff · jitter</text>
+
+  <rect x="280" y="620" width="200" height="50" class="box-soft" />
+  <text x="380" y="640" text-anchor="middle" class="box-text">Structured Logging</text>
+  <text x="380" y="658" text-anchor="middle" class="box-sub">structlog · JSON in prod</text>
+
+  <rect x="500" y="620" width="200" height="50" class="box-soft" />
+  <text x="600" y="640" text-anchor="middle" class="box-text">Audit History</text>
+  <text x="600" y="658" text-anchor="middle" class="box-sub">step rows · error logs</text>
+
+  <rect x="720" y="620" width="200" height="50" class="box-soft" />
+  <text x="820" y="640" text-anchor="middle" class="box-text">Idempotent State</text>
+  <text x="820" y="658" text-anchor="middle" class="box-sub">enum lifecycle</text>
+
+  <rect x="940" y="620" width="200" height="50" class="box-soft" />
+  <text x="1040" y="640" text-anchor="middle" class="box-text">Docker · CI</text>
+  <text x="1040" y="658" text-anchor="middle" class="box-sub">multi-stage · GH Actions</text>
+
+  <!-- Footer -->
+  <text x="40" y="708" class="subtitle" font-family="'JetBrains Mono', monospace" font-size="10">github.com/purushotham-kamasani/agentic-workflow-system · v0.1.0</text>
+</svg>
